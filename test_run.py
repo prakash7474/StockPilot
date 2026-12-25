@@ -1,0 +1,1 @@
+print("StockPilot test script")

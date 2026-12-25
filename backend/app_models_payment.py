@@ -1,0 +1,19 @@
+from sqlalchemy import Column, Integer, String, Numeric, ForeignKey, Boolean, DateTime
+from sqlalchemy.sql import func
+from sqlalchemy.orm import relationship
+
+from .app_models import Base
+
+
+class Payment(Base):
+    __tablename__ = "payments"
+
+    id = Column(Integer, primary_key=True, index=True)
+    sale_id = Column(Integer, ForeignKey("sales.id"), nullable=False)
+    amount = Column(Numeric(10, 2), nullable=False)
+    payment_method = Column(String(50), nullable=False)  # cash, card, mobile, gift_card
+    transaction_id = Column(String(255), unique=True, nullable=True)
+    status = Column(String(50), default="completed", nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+    sale = relationship("Sale", back_populates="payments")
