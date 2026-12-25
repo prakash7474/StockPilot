@@ -16,9 +16,17 @@ Retail businesses need comprehensive inventory management, loss prevention, and 
 - Role-based access (admin, manager, cashier)
 - Single store MVP with multi-store architecture
 
+## Current Status
+
+- **Sprint 0 (complete):** project foundation, backend models, Docker and documentation.
+- **Sprint 1 (complete):** frontend application shell, design system and interactive overview dashboard using local demo data.
+- Backend features, authentication and CRUD are not implemented yet. Dashboard pages for future sprints are clearly labelled placeholders.
+
+See `docs/sprint-reports/sprint-1.md` for the Sprint 1 report and screenshots.
+
 ## Technology Stack
 
-**Frontend**: React, TypeScript, Vite, Tailwind CSS, Recharts, Vitest, ESLint
+**Frontend**: React, TypeScript, Vite, Tailwind CSS, Recharts, Vitest, Testing Library, ESLint
 
 **Backend**: FastAPI, SQLAlchemy 2, PostgreSQL, Alembic, Pydantic, Pytest, Ruff
 
@@ -36,6 +44,20 @@ make docker-up
 # Backend API: http://localhost:8000
 ```
 
+### Frontend without Docker
+
+```bash
+cd frontend
+npm install
+npm run dev       # http://localhost:5173
+npm run lint
+npm run type-check
+npm test
+npm run build
+```
+
+The Sprint 1 dashboard runs fully on local demo data. No backend is required.
+
 ## Documentation
 
 See docs/ directory for detailed documentation including:
@@ -45,3 +67,4 @@ See docs/ directory for detailed documentation including:
 - API conventions
 - Development guide
 - Sprint roadmap
+- Sprint reports (starting with `docs/sprint-reports/sprint-1.md`)

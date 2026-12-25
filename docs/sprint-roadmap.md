@@ -11,13 +11,13 @@
 - Testing foundation
 - Acceptance: All foundation pieces in place, CI passing
 
-## Sprint 1: UI Foundation and Dashboard
-- Dashboard layout and navigation
-- Product listing page
-- Store management UI
-- Basic data tables
-- Responsive design
-- Acceptance: Dashboard accessible, basic CRUD pages work
+## Sprint 1: UI Foundation and Dashboard (complete)
+- Application shell with sidebar, top bar and responsive mobile drawer
+- Design tokens and reusable UI primitives
+- Interactive overview dashboard with demo data
+- Placeholder routes for future sprint pages
+- Frontend testing, linting, type checking and production build
+- Acceptance: Dashboard accessible, responsive and tested; see docs/sprint-reports/sprint-1.md
 
 ## Sprint 2: Authentication and Product Management
 - JWT authentication (Sprint 2 goal)
@@ -26,6 +26,7 @@
 - Product CRUD operations
 - Category management
 - Supplier management
+- Replace Inventory and Suppliers placeholders with real pages
 - Acceptance: Users can authenticate, authorized access to product management
 
 ## Sprint 3: Inventory and Batch Management
