@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
+import type { IconName } from '@/types/ui';
 import { cn } from '@/utils/cn';
+
+export type { IconName };
 
 const iconPaths = {
   grid: (
@@ -204,9 +207,7 @@ const iconPaths = {
       <path d="M5 5h14l2 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
     </>
   ),
-} satisfies Record<string, ReactNode>;
-
-export type IconName = keyof typeof iconPaths;
+} satisfies Record<IconName, ReactNode>;
 
 export interface IconProps {
   name: IconName;

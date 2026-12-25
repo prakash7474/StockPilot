@@ -31,7 +31,7 @@ export function NotificationMenu() {
         aria-label={
           unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'
         }
-        aria-haspopup="menu"
+        aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
@@ -53,7 +53,7 @@ export function NotificationMenu() {
       </button>
 
       {open ? (
-        <MenuPanel id={panelId} label="Notifications">
+        <MenuPanel id={panelId} label="Notifications" role="dialog">
           <div className="flex items-center justify-between px-3 py-2">
             <p className="text-sm font-semibold text-ink">Notifications</p>
             <span className="text-xs text-ink-muted">Demo alerts</span>
@@ -61,12 +61,7 @@ export function NotificationMenu() {
 
           <ul className="max-h-80 overflow-y-auto border-t border-line py-1">
             {demoNotifications.map((notification) => (
-              <li
-                key={notification.id}
-                role="menuitem"
-                tabIndex={-1}
-                className="flex items-start gap-3 rounded-lg px-3 py-2"
-              >
+              <li key={notification.id} className="flex items-start gap-3 rounded-lg px-3 py-2">
                 <span
                   className={cn(
                     'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md',
@@ -95,12 +90,11 @@ export function NotificationMenu() {
           <div className="border-t border-line p-2">
             <button
               type="button"
-              role="menuitem"
               disabled={unreadCount === 0}
               onClick={() => setUnreadCount(0)}
               className="flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-primary-700 hover:bg-primary-50 disabled:cursor-default disabled:text-ink-subtle disabled:hover:bg-transparent"
             >
-              <Icon name="check" className="h-3.5 w-3.5" />
+              <Icon name="check" className="h-3.5 w-5" />
               {unreadCount === 0 ? 'All caught up' : 'Mark all as read'}
             </button>
           </div>

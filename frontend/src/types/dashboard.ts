@@ -1,5 +1,4 @@
-import type { IconName } from '@/components/ui/Icon';
-import type { StatusTone } from './navigation';
+import type { IconName, StatusTone } from './ui';
 import type {
   InventoryHealthSegment,
   Product,

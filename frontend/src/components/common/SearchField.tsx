@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/types';
 import { Icon } from '@/components/ui/Icon';
@@ -31,7 +31,6 @@ export function SearchField({
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const panelId = useId();
 
@@ -56,12 +55,13 @@ export function SearchField({
   );
 
   const goToInventory = (searchTerm: string) => {
+    setQuery('');
     setOpen(false);
     onNavigate?.();
     navigate(`/inventory?search=${encodeURIComponent(searchTerm)}`);
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!trimmed) return;
     if (results.length > 0) {
@@ -84,7 +84,6 @@ export function SearchField({
           <Icon name="search" className="h-4 w-4" />
         </span>
         <input
-          ref={inputRef}
           id={`${panelId}-input`}
           type="search"
           autoComplete="off"

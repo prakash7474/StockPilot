@@ -1,4 +1,4 @@
-import type { IconName } from '@/components/ui/Icon';
+import type { IconName } from './ui';
 
 export interface NavItem {
   label: string;
@@ -10,7 +10,3 @@ export interface NavItem {
   /** True for the dashboard index route so it is only active on exact match. */
   end?: boolean;
 }
-
-export type StatusTone = 'neutral' | 'primary' | 'success' | 'warning' | 'critical' | 'info';
-
-export type DateRange = 7 | 14 | 30;

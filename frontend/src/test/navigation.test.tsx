@@ -1,12 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderApp } from './renderApp';
-
-async function renderDashboard() {
-  renderApp('/');
-  await screen.findByRole('heading', { level: 1, name: 'Store overview' });
-}
+import { renderDashboard } from './renderApp';
 
 describe('Navigation', () => {
   it('navigates to a placeholder page from the sidebar and marks it active', async () => {

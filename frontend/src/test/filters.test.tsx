@@ -1,16 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { renderApp } from './renderApp';
-import { getDemoDashboardOverview, sliceSalesSeries } from '@/data/dashboard';
+import { renderDashboard } from './renderApp';
+import { getDemoDashboardOverview } from '@/data/dashboard';
 import { formatCurrency } from '@/utils/format';
 
 const overview = getDemoDashboardOverview();
-
-async function renderDashboard() {
-  renderApp('/');
-  await screen.findByRole('heading', { level: 1, name: 'Store overview' });
-}
 
 describe('Dashboard interactions', () => {
   it('updates the sales chart and summary when the date range changes', async () => {
@@ -33,17 +28,15 @@ describe('Dashboard interactions', () => {
     expect(within(salesCard()).getByText(/last 7 days/)).toBeInTheDocument();
     expect(within(salesCard()).getByText('7-day view')).toBeInTheDocument();
 
-    const total7 = sliceSalesSeries(overview.salesSeries, 7).reduce(
-      (sum, point) => sum + point.revenue,
-      0,
-    );
+    const total7 = overview.salesSeries
+      .slice(-7)
+      .reduce((sum, point) => sum + point.revenue, 0);
     expect(within(salesCard()).getByText(formatCurrency(total7))).toBeInTheDocument();
 
     await user.click(within(rangeGroup).getByRole('button', { name: '14 days' }));
-    const total14 = sliceSalesSeries(overview.salesSeries, 14).reduce(
-      (sum, point) => sum + point.revenue,
-      0,
-    );
+    const total14 = overview.salesSeries
+      .slice(-14)
+      .reduce((sum, point) => sum + point.revenue, 0);
     expect(within(salesCard()).getByText(formatCurrency(total14))).toBeInTheDocument();
   });
 
@@ -54,15 +47,15 @@ describe('Dashboard interactions', () => {
     const trigger = screen.getByRole('button', { name: /Notifications, 3 unread/ });
     await user.click(trigger);
 
-    const menu = screen.getByRole('menu', { name: 'Notifications' });
+    const menu = screen.getByRole('dialog', { name: 'Notifications' });
     expect(within(menu).getByText('New near-expiry alert')).toBeInTheDocument();
 
-    await user.click(within(menu).getByRole('menuitem', { name: /Mark all as read/ }));
+    await user.click(within(menu).getByRole('button', { name: /Mark all as read/ }));
     expect(within(menu).getByText('All caught up')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('menu', { name: 'Notifications' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: 'Notifications' })).not.toBeInTheDocument();
   });
 
   it('opens the profile menu and navigates to settings', async () => {

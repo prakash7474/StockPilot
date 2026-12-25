@@ -15,7 +15,6 @@ import { Icon } from '@/components/ui/Icon';
 import { chartTokens } from '@/styles/tokens';
 import { formatCompactCurrency, formatCurrency } from '@/utils/format';
 import { formatShortDate } from '@/utils/date';
-import { sliceSalesSeries } from '@/data/dashboard';
 
 export interface SalesChartProps {
   series: SalesPoint[];
@@ -23,7 +22,7 @@ export interface SalesChartProps {
 }
 
 export function SalesChart({ series, range }: SalesChartProps) {
-  const data = useMemo(() => sliceSalesSeries(series, range), [series, range]);
+  const data = useMemo(() => series.slice(-range), [series, range]);
 
   const summary = useMemo(() => {
     const total = data.reduce((sum, point) => sum + point.revenue, 0);

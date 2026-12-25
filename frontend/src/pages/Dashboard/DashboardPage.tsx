@@ -19,9 +19,8 @@ export function DashboardPage() {
   const handleReviewAlerts = useCallback(() => {
     const section = document.getElementById('expiry-alerts');
     if (!section) return;
-    const prefersReducedMotion = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    const prefersReducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
     section.scrollIntoView({
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
       block: 'start',

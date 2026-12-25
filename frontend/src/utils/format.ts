@@ -38,7 +38,8 @@ function trimDecimal(value: number): string {
 }
 
 export function formatPercent(value: number, options?: { signed?: boolean }): string {
-  const rounded = Math.round(value * 10) / 10;
+  const raw = Math.round(value * 10) / 10;
+  const rounded = Object.is(raw, -0) ? 0 : raw;
   const prefix = options?.signed && rounded > 0 ? '+' : '';
   return `${prefix}${rounded}%`;
 }

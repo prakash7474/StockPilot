@@ -21,10 +21,13 @@ export function useDashboardOverview() {
     error: null,
   });
   const requestIdRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   const load = useCallback(() => {
+    abortRef.current?.abort();
     const requestId = ++requestIdRef.current;
     const controller = new AbortController();
+    abortRef.current = controller;
 
     setState((previous) => ({
       status: 'loading',
@@ -45,11 +48,14 @@ export function useDashboardOverview() {
           error instanceof Error ? error.message : 'The dashboard could not be loaded.';
         setState({ status: 'error', data: null, error: message });
       });
-
-    return () => controller.abort();
   }, []);
 
-  useEffect(() => load(), [load]);
+  useEffect(() => {
+    load();
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, [load]);
 
   return { ...state, reload: load };
 }

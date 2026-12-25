@@ -1,6 +1,5 @@
 import type {
   DashboardOverview,
-  DateRange,
   InventoryHealthSegment,
   KpiCardData,
   SalesPoint,
@@ -72,10 +71,6 @@ export function buildSalesSeries(referenceDate: Date = new Date()): SalesPoint[]
       orders: Math.round(revenue / 640),
     };
   });
-}
-
-export function sliceSalesSeries(series: SalesPoint[], range: DateRange): SalesPoint[] {
-  return series.slice(-range);
 }
 
 export function buildKpis(salesSeries: SalesPoint[]): KpiCardData[] {

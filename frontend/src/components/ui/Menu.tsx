@@ -8,14 +8,15 @@ export interface MenuPanelProps {
   label: string;
   children: ReactNode;
   className?: string;
+  role?: 'menu' | 'dialog';
 }
 
 /** Floating panel shared by the notification and profile dropdowns. */
-export function MenuPanel({ id, label, children, className }: MenuPanelProps) {
+export function MenuPanel({ id, label, children, className, role = 'menu' }: MenuPanelProps) {
   return (
     <div
       id={id}
-      role="menu"
+      role={role}
       aria-label={label}
       className={cn(
         'absolute right-0 top-full z-40 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-card border border-line bg-surface p-1.5 shadow-popover',

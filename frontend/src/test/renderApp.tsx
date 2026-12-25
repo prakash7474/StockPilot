@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '@/App';
 
@@ -12,4 +12,11 @@ export function renderApp(initialEntries: string | string[] = ['/']) {
       <AppRoutes />
     </MemoryRouter>,
   );
+}
+
+/** Render the app and wait for the dashboard overview to load. */
+export async function renderDashboard() {
+  const result = renderApp('/');
+  await screen.findByRole('heading', { level: 1, name: 'Store overview' });
+  return result;
 }

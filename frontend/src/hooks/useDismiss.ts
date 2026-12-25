@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 /**
  * Calls onDismiss when the user clicks outside the element or presses Escape.
@@ -9,18 +9,24 @@ export function useDismiss(
   onDismiss: () => void,
   active = true,
 ): void {
+  const onDismissRef = useRef(onDismiss);
+
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  }, [onDismiss]);
+
   useEffect(() => {
     if (!active) return;
 
     const handlePointerDown = (event: PointerEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) {
-        onDismiss();
+        onDismissRef.current();
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onDismiss();
+        onDismissRef.current();
       }
     };
 
@@ -30,5 +36,5 @@ export function useDismiss(
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [ref, onDismiss, active]);
+  }, [ref, active]);
 }

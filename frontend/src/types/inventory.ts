@@ -1,4 +1,4 @@
-import type { StatusTone } from './navigation';
+import type { StatusTone } from './ui';
 
 export type ProductCategory =
   | 'Grocery'

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import type { NavItem } from '@/types';
 import { navItems } from '@/data/navigation';
@@ -97,23 +97,28 @@ function NavList({
   );
 }
 
-function ProfileFooter({ collapsed }: { collapsed: boolean }) {
+function UserProfile({
+  collapsed = false,
+  action,
+}: {
+  collapsed?: boolean;
+  action?: ReactNode;
+}) {
   return (
-    <div className="border-t border-line p-3">
-      <div className={cn('flex items-center gap-3', collapsed && 'flex-col gap-2')}>
-        <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-800"
-          title={collapsed ? `${demoUser.name} · ${demoUser.role}` : undefined}
-        >
-          {demoUser.initials}
-        </span>
-        {!collapsed ? (
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-ink">{demoUser.name}</p>
-            <p className="truncate text-xs text-ink-muted">{demoUser.role}</p>
-          </div>
-        ) : null}
-      </div>
+    <div className={cn('flex items-center gap-3', collapsed && 'flex-col gap-2')}>
+      <span
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-800"
+        title={collapsed ? `${demoUser.name} · ${demoUser.role}` : undefined}
+      >
+        {demoUser.initials}
+      </span>
+      {!collapsed ? (
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-medium text-ink">{demoUser.name}</p>
+          <p className="truncate text-xs text-ink-muted">{demoUser.role}</p>
+        </div>
+      ) : null}
+      {action}
     </div>
   );
 }
@@ -132,43 +137,36 @@ export function DesktopSidebar({ collapsed, onToggleCollapse }: DesktopSidebarPr
       className="fixed inset-y-0 left-0 z-30 hidden flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex"
       style={{ width: collapsed ? layoutTokens.sidebarCollapsedWidth : layoutTokens.sidebarWidth }}
     >
-      <div className={cn('flex h-16 items-center border-b border-line px-4', collapsed && 'justify-center px-2')}>
+      <div
+        className={cn(
+          'flex h-16 items-center border-b border-line px-4',
+          collapsed && 'justify-center px-2',
+        )}
+      >
         <Brand collapsed={collapsed} />
       </div>
 
       <NavList collapsed={collapsed} />
 
       <div className="border-t border-line p-3">
-        <div className={cn('flex items-center gap-3', collapsed && 'flex-col gap-2')}>
-          <span
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-800"
-            title={collapsed ? `${demoUser.name} · ${demoUser.role}` : undefined}
-          >
-            {demoUser.initials}
-          </span>
-          {!collapsed ? (
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-ink">{demoUser.name}</p>
-              <p className="truncate text-xs text-ink-muted">{demoUser.role}</p>
-            </div>
-          ) : null}
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label={toggleLabel}
-            title={toggleLabel}
-            aria-expanded={!collapsed}
-            className={cn(
-              'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas hover:text-ink',
-              !collapsed && 'ml-auto',
-            )}
-          >
-            <Icon
-              name={collapsed ? 'chevrons-right' : 'chevrons-left'}
-              className="h-4 w-4"
-            />
-          </button>
-        </div>
+        <UserProfile
+          collapsed={collapsed}
+          action={
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              aria-label={toggleLabel}
+              title={toggleLabel}
+              aria-expanded={!collapsed}
+              className={cn(
+                'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:bg-canvas hover:text-ink',
+                !collapsed && 'ml-auto',
+              )}
+            >
+              <Icon name={collapsed ? 'chevrons-right' : 'chevrons-left'} className="h-4 w-4" />
+            </button>
+          }
+        />
       </div>
     </aside>
   );
@@ -221,7 +219,9 @@ export function MobileSidebar({ open, onClose }: MobileSidebarProps) {
         </div>
 
         <NavList collapsed={false} onNavigate={onClose} />
-        <ProfileFooter collapsed={false} />
+        <div className="border-t border-line p-3">
+          <UserProfile />
+        </div>
       </div>
     </div>
   );
