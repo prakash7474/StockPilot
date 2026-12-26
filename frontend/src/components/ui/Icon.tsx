@@ -207,6 +207,20 @@ const iconPaths = {
       <path d="M5 5h14l2 8v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6z" />
     </>
   ),
+  layers: (
+    <>
+      <path d="M12 2l10 5-10 5L2 7l10-5z" />
+      <path d="M2 12l10 5 10-5" />
+      <path d="M2 17l10 5 10-5" />
+    </>
+  ),
+  activity: <path d="M3 12h4l2.5-7 5 14 2.5-7h4" />,
+  compass: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" />
+    </>
+  ),
 } satisfies Record<IconName, ReactNode>;
 
 export interface IconProps {

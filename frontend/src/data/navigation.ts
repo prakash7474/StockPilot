@@ -9,6 +9,12 @@ export const navItems: NavItem[] = [
     end: true,
   },
   {
+    label: 'My Store',
+    to: '/store',
+    icon: 'store',
+    description: 'Interactive floor model of the physical store.',
+  },
+  {
     label: 'Inventory',
     to: '/inventory',
     icon: 'package',

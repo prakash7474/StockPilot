@@ -33,7 +33,10 @@ export type IconName =
   | 'user'
   | 'store'
   | 'wallet'
-  | 'inbox';
+  | 'inbox'
+  | 'layers'
+  | 'activity'
+  | 'compass';
 
 export type StatusTone = 'neutral' | 'primary' | 'success' | 'warning' | 'critical' | 'info';
 

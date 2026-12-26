@@ -56,6 +56,10 @@ cp .env.example .env
 npm run dev
 ```
 
+## Design Reference
+
+Figma design file: [StockPilot UI (Untitled)](https://www.figma.com/design/d6V6cFd97pNvaqx9s2zK5F/Untitled?node-id=0-1&m=dev)
+
 ## Available Scripts
 
 ### Frontend

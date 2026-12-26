@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import type { Product } from '@/types';
 import { findNavItem } from '@/data/navigation';
 import { demoStore } from '@/data/store';
+import { findStoreById } from '@/data/storeLayoutFixtures';
 import { SearchField } from '@/components/common/SearchField';
 import { Icon } from '@/components/ui/Icon';
 import { Badge } from '@/components/ui/Badge';
@@ -18,6 +19,9 @@ export function Topbar({ onOpenNavigation, products }: TopbarProps) {
   const location = useLocation();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const pageTitle = findNavItem(location.pathname)?.label ?? 'StockPilot';
+  // The My Store page keeps the active demonstration store in the URL.
+  const activeStore =
+    findStoreById(new URLSearchParams(location.search).get('store'))?.name ?? demoStore.name;
 
   useEffect(() => {
     setMobileSearchOpen(false);
@@ -58,11 +62,11 @@ export function Topbar({ onOpenNavigation, products }: TopbarProps) {
 
           <div
             className="hidden items-center gap-2 rounded-lg border border-line bg-canvas/70 px-3 py-1.5 xl:flex"
-            aria-label={`Current store: ${demoStore.name}, ${demoStore.location}`}
+            aria-label={`Current store: ${activeStore}`}
           >
             <Icon name="store" className="h-4 w-4 text-ink-subtle" />
             <span className="max-w-44 truncate text-sm font-medium text-ink">
-              {demoStore.name}
+              {activeStore}
             </span>
             <Badge tone="neutral">Single store</Badge>
           </div>

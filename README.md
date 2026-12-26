@@ -20,6 +20,7 @@ Retail businesses need comprehensive inventory management, loss prevention, and 
 
 - **Sprint 0 (complete):** project foundation, backend models, Docker and documentation.
 - **Sprint 1 (complete):** frontend application shell, design system and interactive overview dashboard using local demo data.
+- **Phase 1 (complete):** interactive My Store overview with a 2.5D isometric multi-floor store model, floor selection and demonstration store configurations (supermarket, clothing, electronics). See `docs/phase-reports/phase-1-store-overview.md`.
 - Backend features, authentication and CRUD are not implemented yet. Dashboard pages for future sprints are clearly labelled placeholders.
 
 See `docs/sprint-reports/sprint-1.md` for the Sprint 1 report and screenshots.
@@ -57,6 +58,10 @@ npm run build
 ```
 
 The Sprint 1 dashboard runs fully on local demo data. No backend is required.
+
+## Design
+
+Figma design file: [StockPilot UI (Untitled)](https://www.figma.com/design/d6V6cFd97pNvaqx9s2zK5F/Untitled?node-id=0-1&m=dev)
 
 ## Documentation
 
