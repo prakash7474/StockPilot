@@ -4,10 +4,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Icon } from '@/components/ui/Icon';
 import { EmptyState } from '@/components/common/EmptyState';
 import { StoreIsometric } from './StoreIsometric';
-import { healthMeta } from '@/utils/inventory';
-import { isoHealthColors } from '@/styles/tokens';
-
-const healthOrder = ['healthy', 'at-risk', 'low', 'critical'] as const;
+import { StockHealthLegend } from './StockHealthLegend';
 
 export interface StoreVisualizationProps {
   store: StoreLayout;
@@ -72,24 +69,7 @@ export function StoreVisualization({
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line px-5 py-3">
             <p className="text-xs font-medium text-ink-muted">Department stock health</p>
-            <ul
-              className="flex flex-wrap items-center gap-x-4 gap-y-1.5"
-              aria-label="Stock health legend"
-            >
-              {healthOrder.map((status) => (
-                <li
-                  key={status}
-                  className="inline-flex items-center gap-1.5 text-xs text-ink-muted"
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-sm"
-                    style={{ backgroundColor: isoHealthColors[status].top }}
-                    aria-hidden="true"
-                  />
-                  {healthMeta[status].label}
-                </li>
-              ))}
-            </ul>
+            <StockHealthLegend />
           </div>
         </>
       )}

@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { DashboardPage } from '@/pages/Dashboard/DashboardPage';
 import { StoreOverviewPage } from '@/pages/Store/StoreOverviewPage';
-import { FloorExplorePlaceholderPage } from '@/pages/Store/FloorExplorePlaceholderPage';
+import { FloorExplorePage } from '@/pages/Store/FloorExplorePage';
 import { PlaceholderPage } from '@/pages/Placeholder/PlaceholderPage';
 import { NotFoundPage } from '@/pages/Placeholder/NotFoundPage';
 import { navItems } from '@/data/navigation';
@@ -17,7 +17,7 @@ export function AppRoutes() {
       <Route element={<AppShell />}>
         <Route index element={<DashboardPage />} />
         <Route path="store" element={<StoreOverviewPage />} />
-        <Route path="store/floors/:floorId" element={<FloorExplorePlaceholderPage />} />
+        <Route path="store/floors/:floorId" element={<FloorExplorePage />} />
         {navItems
           .filter((item) => !item.end && !dedicatedRoutes.has(item.to))
           .map((item) => (

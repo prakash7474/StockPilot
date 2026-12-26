@@ -4,6 +4,7 @@ import type { Product } from '@/types';
 import { findNavItem } from '@/data/navigation';
 import { demoStore } from '@/data/store';
 import { findStoreById } from '@/data/storeLayoutFixtures';
+import { findStoreByFloorId } from '@/utils/storeRoutes';
 import { SearchField } from '@/components/common/SearchField';
 import { Icon } from '@/components/ui/Icon';
 import { Badge } from '@/components/ui/Badge';
@@ -19,9 +20,13 @@ export function Topbar({ onOpenNavigation, products }: TopbarProps) {
   const location = useLocation();
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const pageTitle = findNavItem(location.pathname)?.label ?? 'StockPilot';
-  // The My Store page keeps the active demonstration store in the URL.
+  // My Store keeps the active demonstration store in the URL; floor exploration
+  // also identifies the store by the floor id in the path.
+  const floorMatch = /^\/store\/floors\/([^/]+)/.exec(location.pathname);
+  const floorStore = floorMatch ? findStoreByFloorId(decodeURIComponent(floorMatch[1])) : undefined;
   const activeStore =
-    findStoreById(new URLSearchParams(location.search).get('store'))?.name ?? demoStore.name;
+    (floorStore ?? findStoreById(new URLSearchParams(location.search).get('store')))?.name ??
+    demoStore.name;
 
   useEffect(() => {
     setMobileSearchOpen(false);

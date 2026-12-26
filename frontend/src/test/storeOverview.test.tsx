@@ -217,7 +217,7 @@ describe('Store Overview — floor selection', () => {
 });
 
 describe('Store Overview — navigation', () => {
-  it('opens the Phase 2 placeholder from Explore Floor and returns to the floor overview', async () => {
+  it('opens floor exploration from Explore Floor and returns to the floor overview', async () => {
     const user = userEvent.setup();
     await renderStoreOverview();
     const ground = supermarket.floors[0];
@@ -228,10 +228,12 @@ describe('Store Overview — navigation', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: ground.name }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Planned · Phase 2')).toBeInTheDocument();
-    expect(screen.getByText(/Floor exploration is planned for Phase 2/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to Store Overview' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('group', { name: `Interactive floor plan for ${ground.name}` }),
+    ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('link', { name: 'Back to floor overview' }));
+    await user.click(screen.getByRole('link', { name: 'Back to Store Overview' }));
 
     expect(
       await screen.findByRole('heading', { level: 1, name: 'My Store' }),

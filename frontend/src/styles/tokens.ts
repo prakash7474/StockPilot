@@ -48,6 +48,25 @@ export const isoFloorColors = {
   labelAccent: '#1f6850',
 } as const;
 
+/** Neutral colours shared by the 2D floor plan and its selection states. */
+export const planColors = {
+  surface: '#fbfaf7',
+  gridLine: 'rgba(28, 37, 33, 0.05)',
+  selected: '#1a5440',
+  label: '#14382c',
+} as const;
+
+/** Tint, border and text colours for stock status regions on the 2D floor plan. */
+export const planHealthColors: Record<
+  StockHealth,
+  { surface: string; border: string; strong: string }
+> = {
+  healthy: { surface: '#e8f4ee', border: '#1f8a5b', strong: '#14653f' },
+  'at-risk': { surface: '#fbf3e2', border: '#d99a2b', strong: '#8a5a0e' },
+  low: { surface: '#fdf0e2', border: '#c26a1b', strong: '#8a4a10' },
+  critical: { surface: '#fbecea', border: '#c2453f', strong: '#8f2f2a' },
+};
+
 export const layoutTokens = {
   sidebarWidth: '16rem',
   sidebarCollapsedWidth: '4.75rem',

@@ -1,4 +1,4 @@
-import type { DepartmentType, StoreType } from '@/types';
+import type { DepartmentType, StoreType, ZoneType } from '@/types';
 
 /** Human-readable labels for each retail format. */
 export const storeTypeLabels: Record<StoreType, string> = {
@@ -40,4 +40,13 @@ export const departmentTypeMeta: Record<
   audio: { label: 'Audio & speakers', mapLabel: 'Audio' },
   appliances: { label: 'Smart home & appliances', mapLabel: 'Smart home' },
   service: { label: 'Service & support', mapLabel: 'Service' },
+};
+
+/** Human-readable labels for the fixture kinds shown on the floor plan. */
+export const zoneTypeLabels: Record<ZoneType, string> = {
+  aisle: 'Aisle',
+  rack: 'Rack',
+  shelf: 'Shelf',
+  counter: 'Counter',
+  storage: 'Storage area',
 };

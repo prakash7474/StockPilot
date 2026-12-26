@@ -50,10 +50,37 @@ export interface Department {
   placement: DepartmentPlacement;
 }
 
-/** Footprint of a floor in grid cells, used to draw the isometric slab. */
+/** Footprint of a floor in grid cells, used to draw the isometric slab and the 2D plan. */
 export interface FloorGrid {
   columns: number;
   rows: number;
+}
+
+/** Kind of physical fixture drawn on the 2D floor plan. */
+export type ZoneType = 'aisle' | 'rack' | 'shelf' | 'counter' | 'storage';
+
+export interface ZoneProduct {
+  sku: string;
+  name: string;
+  stock: number;
+  status: StockHealth;
+}
+
+/**
+ * A selectable location on a floor plan (aisle, rack, shelf, counter or storage area).
+ * Zones belong to a department by id and may be placed anywhere inside it.
+ */
+export interface FloorZone {
+  id: string;
+  name: string;
+  /** Very short label drawn on the plan, for example "P1". */
+  shortLabel: string;
+  type: ZoneType;
+  departmentId: string;
+  /** Position on the floor grid in grid cells. May use fractions of a cell. */
+  placement: DepartmentPlacement;
+  /** Sample of products assigned to this location. */
+  products: ZoneProduct[];
 }
 
 export interface Floor {
@@ -64,6 +91,7 @@ export interface Floor {
   purpose: string;
   grid: FloorGrid;
   departments: Department[];
+  zones: FloorZone[];
 }
 
 export interface StoreLayout {

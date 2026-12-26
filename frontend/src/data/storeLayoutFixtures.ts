@@ -1,4 +1,5 @@
-import type { FloorGrid, StoreLayout } from '@/types';
+import type { Floor, FloorGrid, StoreLayout } from '@/types';
+import { buildFloorZones } from './storeZones';
 
 /** Shared footprint for every floor in the demonstration fixtures. */
 const STANDARD_GRID: FloorGrid = { columns: 10, rows: 5 };
@@ -12,7 +13,9 @@ function grid(): FloorGrid {
  * Each store has a different retail format and a different number of floors,
  * so the Store Overview can be checked against several configurations.
  */
-export const DEMO_STORES: StoreLayout[] = [
+type StoreSeed = Omit<StoreLayout, 'floors'> & { floors: Array<Omit<Floor, 'zones'>> };
+
+const STORE_SEEDS: StoreSeed[] = [
   {
     id: 'green-valley-market',
     name: 'Green Valley Market',
@@ -434,6 +437,18 @@ export const DEMO_STORES: StoreLayout[] = [
     ],
   },
 ];
+
+/**
+ * Attach the placed aisles, racks, shelves, counters and storage areas to every
+ * floor. Zone placements are computed from the department placements.
+ */
+export const DEMO_STORES: StoreLayout[] = STORE_SEEDS.map((store) => ({
+  ...store,
+  floors: store.floors.map((floor) => ({
+    ...floor,
+    zones: buildFloorZones(floor.id, floor.departments),
+  })),
+}));
 
 export const DEFAULT_STORE_ID = DEMO_STORES[0].id;
 

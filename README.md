@@ -21,6 +21,7 @@ Retail businesses need comprehensive inventory management, loss prevention, and 
 - **Sprint 0 (complete):** project foundation, backend models, Docker and documentation.
 - **Sprint 1 (complete):** frontend application shell, design system and interactive overview dashboard using local demo data.
 - **Phase 1 (complete):** interactive My Store overview with a 2.5D isometric multi-floor store model, floor selection and demonstration store configurations (supermarket, clothing, electronics). See `docs/phase-reports/phase-1-store-overview.md`.
+- **Phase 2 (complete):** interactive top-down floor exploration with floor navigation, 2D floor plans, aisle/rack/shelf/counter/storage locations, department and location selection, stock-status visuals and legend, breadcrumb navigation and responsive behaviour. See `docs/phase-reports/phase-2-floor-exploration.md`.
 - Backend features, authentication and CRUD are not implemented yet. Dashboard pages for future sprints are clearly labelled placeholders.
 
 See `docs/sprint-reports/sprint-1.md` for the Sprint 1 report and screenshots.
