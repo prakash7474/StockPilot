@@ -36,7 +36,12 @@ export type IconName =
   | 'inbox'
   | 'layers'
   | 'activity'
-  | 'compass';
+  | 'compass'
+  | 'layout'
+  | 'save'
+  | 'eye'
+  | 'trash'
+  | 'move';
 
 export type StatusTone = 'neutral' | 'primary' | 'success' | 'warning' | 'critical' | 'info';
 

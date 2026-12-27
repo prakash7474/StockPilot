@@ -249,16 +249,16 @@ describe('Store Overview — navigation', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens the Settings placeholder from Configure Store', async () => {
+  it('opens the Store Builder from Configure Store', async () => {
     const user = userEvent.setup();
     await renderStoreOverview();
 
     await user.click(screen.getByRole('link', { name: 'Configure Store' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Settings' }),
+      await screen.findByRole('heading', { level: 1, name: 'Store Builder' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Planned · Sprint 2')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Store details' })).toBeInTheDocument();
   });
 
   it('reaches My Store from the sidebar and marks it active', async () => {

@@ -57,7 +57,7 @@ export function StoreHeader({ store, stores, onSelectStore }: StoreHeaderProps) 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start xl:shrink-0">
         <StoreSelector stores={stores} value={store.id} onChange={onSelectStore} />
         <Link
-          to="/settings"
+          to="/store-builder"
           className={buttonClasses({
             variant: 'secondary',
             size: 'md',

@@ -15,6 +15,12 @@ export const navItems: NavItem[] = [
     description: 'Interactive floor model of the physical store.',
   },
   {
+    label: 'Store Builder',
+    to: '/store-builder',
+    icon: 'layout',
+    description: 'Configure store details, floors, departments and layout.',
+  },
+  {
     label: 'Inventory',
     to: '/inventory',
     icon: 'package',

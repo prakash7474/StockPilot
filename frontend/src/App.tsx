@@ -4,12 +4,13 @@ import { DashboardPage } from '@/pages/Dashboard/DashboardPage';
 import { StoreOverviewPage } from '@/pages/Store/StoreOverviewPage';
 import { FloorExplorePage } from '@/pages/Store/FloorExplorePage';
 import { ProductDiscoveryPage } from '@/pages/Product/ProductDiscoveryPage';
+import { StoreBuilderPage } from '@/pages/StoreBuilder/StoreBuilderPage';
 import { PlaceholderPage } from '@/pages/Placeholder/PlaceholderPage';
 import { NotFoundPage } from '@/pages/Placeholder/NotFoundPage';
 import { navItems } from '@/data/navigation';
 
 /** Routes with a dedicated page instead of the future-module placeholder. */
-const dedicatedRoutes = new Set(['/store', '/inventory']);
+const dedicatedRoutes = new Set(['/store', '/inventory', '/store-builder']);
 
 /** Route tree exported for tests with a MemoryRouter. */
 export function AppRoutes() {
@@ -22,6 +23,9 @@ export function AppRoutes() {
         <Route path="inventory" element={<ProductDiscoveryPage />} />
         <Route path="products" element={<ProductDiscoveryPage />} />
         <Route path="product-discovery" element={<ProductDiscoveryPage />} />
+        <Route path="store-builder" element={<StoreBuilderPage />} />
+        <Route path="builder" element={<StoreBuilderPage />} />
+        <Route path="configure-store" element={<StoreBuilderPage />} />
         {navItems
           .filter((item) => !item.end && !dedicatedRoutes.has(item.to))
           .map((item) => (
