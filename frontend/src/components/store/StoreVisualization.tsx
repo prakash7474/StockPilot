@@ -44,6 +44,36 @@ export function StoreVisualization({
         </div>
       ) : (
         <>
+          <div className="border-b border-line px-4 py-3 sm:hidden">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+              Quick floor selection
+            </p>
+            <div
+              className="mt-2 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Quick floor selection"
+            >
+              {store.floors.map((floor) => {
+                const isSelected = floor.id === selectedFloorId;
+                return (
+                  <button
+                    key={floor.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    aria-label={`Select floor ${floor.name}`}
+                    onClick={() => onSelectFloor(floor.id)}
+                    className={`min-h-[2.75rem] rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
+                      isSelected
+                        ? 'border-primary-200 bg-primary-50 text-primary-800'
+                        : 'border-line bg-surface text-ink-muted hover:bg-canvas hover:text-ink'
+                    }`}
+                  >
+                    {floor.number}. {floor.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           <div
             className="px-2 py-4 sm:px-4 sm:py-6"
             style={{

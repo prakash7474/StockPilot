@@ -51,6 +51,13 @@ export function StoreHeader({ store, stores, onSelectStore }: StoreHeaderProps) 
               {summary.departmentCount === 1 ? 'department' : 'departments'}
             </span>
           </span>
+          <Link
+            to="/franchise"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-700 hover:underline"
+          >
+            <Icon name="compass" className="h-4 w-4 shrink-0" />
+            Franchise overview
+          </Link>
         </div>
       </div>
 

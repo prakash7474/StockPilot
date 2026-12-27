@@ -9,6 +9,12 @@ export const navItems: NavItem[] = [
     end: true,
   },
   {
+    label: 'Franchise',
+    to: '/franchise',
+    icon: 'compass',
+    description: 'Compare branches, inventory health and alerts.',
+  },
+  {
     label: 'My Store',
     to: '/store',
     icon: 'store',

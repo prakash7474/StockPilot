@@ -7,19 +7,29 @@ export interface StoreSelectorProps {
   stores: StoreLayout[];
   value: string;
   onChange: (storeId: string) => void;
+  label?: string;
+  hint?: string;
+  className?: string;
 }
 
 /**
  * Native select for switching between demonstration stores.
  * Each store has its own retail format and floor configuration.
  */
-export function StoreSelector({ stores, value, onChange }: StoreSelectorProps) {
+export function StoreSelector({
+  stores,
+  value,
+  onChange,
+  label = 'Store',
+  hint = 'Demonstration stores. Switch to see another retail configuration.',
+  className = 'w-full sm:w-96',
+}: StoreSelectorProps) {
   const id = useId();
 
   return (
-    <div className="w-full sm:w-96">
+    <div className={className}>
       <label htmlFor={id} className="block text-xs font-medium text-ink-muted">
-        Store
+        {label}
       </label>
       <div className="relative mt-1.5">
         <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle">
@@ -43,7 +53,7 @@ export function StoreSelector({ stores, value, onChange }: StoreSelectorProps) {
         </span>
       </div>
       <p id={`${id}-hint`} className="mt-1.5 text-xs leading-relaxed text-ink-muted">
-        Demonstration stores. Switch to see another retail configuration.
+        {hint}
       </p>
     </div>
   );

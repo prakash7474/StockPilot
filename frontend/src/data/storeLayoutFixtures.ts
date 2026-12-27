@@ -209,6 +209,15 @@ const STORE_SEEDS: StoreSeed[] = [
             placement: { x: 8, y: 0, width: 2, depth: 2 },
           },
           {
+            id: 'aa-kids',
+            name: "Children's Wear",
+            type: 'kidswear',
+            productCount: 230,
+            inventoryHealth: 'healthy',
+            inventoryValue: 195000,
+            placement: { x: 4, y: 3, width: 4, depth: 2 },
+          },
+          {
             id: 'aa-billing',
             name: 'Billing & Alterations',
             type: 'checkout',

@@ -30,6 +30,7 @@ export const departmentTypeMeta: Record<
   ethnicwear: { label: 'Ethnic & festive wear', mapLabel: 'Ethnic' },
   accessories: { label: 'Accessories & bags', mapLabel: 'Accessories' },
   menswear: { label: "Men's wear", mapLabel: "Men's" },
+  kidswear: { label: "Children's wear", mapLabel: 'Kids' },
   denim: { label: 'Denim & casuals', mapLabel: 'Denim' },
   footwear: { label: 'Footwear', mapLabel: 'Footwear' },
   stockroom: { label: 'Stockroom', mapLabel: 'Stockroom' },

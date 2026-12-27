@@ -5,3 +5,4 @@ export * from './dashboard';
 export * from './storeLayout';
 export * from './productDiscovery';
 export * from './storeBuilder';
+export * from './franchise';

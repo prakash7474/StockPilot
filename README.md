@@ -24,6 +24,7 @@ Retail businesses need comprehensive inventory management, loss prevention, and 
 - **Phase 2 (complete):** interactive top-down floor exploration with floor navigation, 2D floor plans, aisle/rack/shelf/counter/storage locations, department and location selection, stock-status visuals and legend, breadcrumb navigation and responsive behaviour. See `docs/phase-reports/phase-2-floor-exploration.md`.
 - **Phase 3 (complete):** product discovery with search by name, SKU, barcode and category, product details, exact physical location hierarchy, clothing variant selection with visual swatches, grocery batch and expiry information, and responsive accessible layouts. See `docs/phase-reports/phase-3-product-discovery.md`.
 - **Phase 4 (complete):** vendor-facing Store Builder with a six-step setup wizard, visual layout editor, five store-format templates, product and variant location mapping, preview, and local browser persistence. See `docs/phase-reports/phase-4-store-builder.md`.
+- **Phase 5 (complete):** franchise branch selector and overview, three distinct branch examples, polished supermarket and clothing layouts, mobile product discovery, floor selection and clothing variant patterns, and connected store visualization and builder journeys. See `docs/phase-reports/phase-5-franchise-experience.md`.
 - Backend features, authentication and CRUD are not implemented yet. Dashboard pages for future sprints are clearly labelled placeholders.
 
 See `docs/sprint-reports/sprint-1.md` for the Sprint 1 report and screenshots.

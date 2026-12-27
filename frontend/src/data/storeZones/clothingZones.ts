@@ -30,6 +30,15 @@ export const clothingZones: Record<string, ZoneDef[]> = {
       p('CLO-5310', "Women's Tote Bag", 22, 'healthy'),
       p('CLO-5314', "Women's Sling Bag", 19, 'healthy'),
     ]),
+    // Children's Wear
+    z('aa-kids-r1', 'aa-kids', 'Rack K1 · T-Shirts & Tops', 'K1', 'rack', [
+      p('CLO-5901', "Kids' Cotton T-Shirt", 32, 'healthy'),
+      p('CLO-5904', "Kids' Polo T-Shirt", 24, 'at-risk'),
+    ]),
+    z('aa-kids-r2', 'aa-kids', 'Rack K2 · Bottoms & Sets', 'K2', 'rack', [
+      p('CLO-5910', "Kids' Denim Shorts", 18, 'healthy'),
+      p('CLO-5914', "Kids' Co-ord Set", 14, 'low'),
+    ]),
     // Billing & Alterations
     z('aa-billing-counter', 'aa-billing', 'Billing Counter', 'BC', 'counter', [
       p('BIL-5401', 'Aurelle Gift Card ₹1000', 30, 'healthy'),

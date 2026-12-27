@@ -235,3 +235,16 @@ Recommended next steps:
 5. Replace demo search with an API-backed product search.
 6. Add route-level lazy loading to split the Recharts bundle.
 7. Add focus trap and focus restore to the mobile navigation drawer.
+
+## 13. UI Phase 5 update — Franchise & Experience Integration
+
+**Status:** Complete. UI phases 1–5 extend the Sprint 1 frontend shell with the Store Visualization experience. This update does not add Sprint 2 business logic.
+
+- Added `/franchise` (aliases `/branches`, `/franchise/overview`) with a branch selector, selected-branch summary and branch cards for three demonstration branches.
+- Added Green Valley Market (supermarket, 3 floors, 13 departments), Aurelle Apparel (clothing, 2 floors, 9 departments including Children's Wear) and Volt Electronics (electronics, 4 floors, 14 departments). Switching branches updates floors, departments, inventory summaries and alerts.
+- Added the missing Children's Wear department with racks and product locations to the clothing example.
+- Connected floor-exploration product rows to Product Discovery details and added an "Open floor plan" return link.
+- Added mobile patterns for product discovery (detail-first layout, back action, sticky variant summary), floor selection (quick-floor strip), and clothing variants (larger swatches and size targets).
+- Verified the journeys `Store Overview → Floor Selection → Floor Plan → Department → Aisle/Rack → Product → Product Details` and `Store Overview → Configure Store → Add Floors → Add Departments → Arrange Layout → Preview → Save`.
+- Final checks in `frontend/`: `npm run type-check` pass, `npm run lint` pass, `npm test` pass (10 files, 75 tests), `npm run build` pass. Production-build screenshots were reviewed at 1440, 768 and 390 pixels with no page-level horizontal overflow. The existing Recharts chunk-size warning remains.
+- Full details: `docs/phase-reports/phase-5-franchise-experience.md` and `docs/screenshots/phase-5/`.

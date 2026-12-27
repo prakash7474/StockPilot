@@ -78,7 +78,7 @@ describe('Store Overview — configurations', () => {
       clothing.id,
     );
 
-    expect(screen.getByText(/Clothing store · 2 floors · 8 departments/)).toBeInTheDocument();
+    expect(screen.getByText(/Clothing store · 2 floors · 9 departments/)).toBeInTheDocument();
     expect(within(modelGroup(clothing.name)).getAllByRole('button')).toHaveLength(2);
     expect(floorButton('Ground Floor')).toBeInTheDocument();
     expect(floorButton('First Floor')).toBeInTheDocument();
@@ -93,7 +93,7 @@ describe('Store Overview — configurations', () => {
     const departmentsCard = screen
       .getByText('Total departments')
       .closest('li') as HTMLElement;
-    expect(within(departmentsCard).getByText('8')).toBeInTheDocument();
+    expect(within(departmentsCard).getByText('9')).toBeInTheDocument();
   });
 
   it('renders four floors for the electronics store', async () => {

@@ -25,6 +25,25 @@ export function floorExploreHref(storeId: string, floorId: string): string {
   });
 }
 
+/** Link to one product in the product discovery page. */
+export function productDiscoveryHref(productId: string): string {
+  return appendQuery('/inventory', { product: productId });
+}
+
+/** Link to one floor plan location, used to jump from product details back to the plan. */
+export function floorLocationHref(
+  storeId: string,
+  floorId: string,
+  departmentId: string,
+  zoneId: string,
+): string {
+  return appendQuery(`/store/floors/${encodeURIComponent(floorId)}`, {
+    store: storeId === DEFAULT_STORE_ID ? undefined : storeId,
+    dept: departmentId,
+    zone: zoneId,
+  });
+}
+
 /** Find the demonstration store that owns a floor id. */
 export function findStoreByFloorId(floorId: string): StoreLayout | undefined {
   return DEMO_STORES.find((store) => store.floors.some((floor) => floor.id === floorId));

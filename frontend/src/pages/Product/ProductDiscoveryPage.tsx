@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Button } from '@/components/ui/Button';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Button, buttonClasses } from '@/components/ui/Button';
 import { Card, CardHeader } from '@/components/ui/Card';
 import { Icon } from '@/components/ui/Icon';
 import { Badge } from '@/components/ui/Badge';
@@ -10,6 +10,8 @@ import { FloorPlan } from '@/components/store/FloorPlan';
 
 import { healthMeta } from '@/utils/inventory';
 import { formatCurrency, formatNumber } from '@/utils/format';
+import { floorLocationHref } from '@/utils/storeRoutes';
+import { cn } from '@/utils/cn';
 import {
   DISCOVERY_PRODUCTS,
   findDiscoveryProduct,
@@ -66,6 +68,8 @@ export function ProductDiscoveryPage() {
   }, [category, query]);
 
   const selectedVariant = selectedProduct?.variants?.find((variant) => variant.id === selectedColorId);
+  const selectedSizeStock =
+    selectedVariant?.sizes.find((size) => size.size === selectedSize)?.stock ?? 0;
   const selectedFloor = findFloorForProduct(selectedProduct ?? undefined);
 
   const selectProduct = (productId: string) => {
@@ -89,7 +93,12 @@ export function ProductDiscoveryPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div
+      className={cn(
+        'space-y-6',
+        selectedProduct?.variants?.length ? 'pb-24 xl:pb-0' : undefined,
+      )}
+    >
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-primary-700">
           Product discovery
@@ -104,7 +113,7 @@ export function ProductDiscoveryPage() {
       </header>
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]">
-        <div className="min-w-0 space-y-4">
+        <div className={cn('min-w-0 space-y-4', selectedProduct && 'hidden xl:block')}>
           <Card>
             <CardHeader
               title="Search products"
@@ -228,6 +237,14 @@ export function ProductDiscoveryPage() {
               icon={<Icon name="package" className="h-4 w-4" />}
             />
             <div className="p-5">
+              {selectedProduct ? (
+                <div className="mb-4 xl:hidden">
+                  <Button variant="secondary" onClick={clearSelection} className="w-full sm:w-auto">
+                    <Icon name="arrow-left" className="h-4 w-4" />
+                    Back to products
+                  </Button>
+                </div>
+              ) : null}
               {!selectedProduct ? (
                 <EmptyState
                   compact
@@ -364,7 +381,7 @@ export function ProductDiscoveryPage() {
                               aria-pressed={selectedColorId === variant.id}
                               aria-label={variant.color}
                               title={variant.color}
-                              className={`h-9 w-9 rounded-full border-2 transition-transform ${
+                              className={`h-11 w-11 rounded-full border-2 transition-transform ${
                                 selectedColorId === variant.id
                                   ? 'scale-110 border-primary-700'
                                   : 'border-line hover:scale-105'
@@ -389,7 +406,7 @@ export function ProductDiscoveryPage() {
                               onClick={() => setSelectedSize(size.size)}
                               aria-pressed={selectedSize === size.size}
                               aria-label={`Size ${size.size}, ${size.stock} in stock`}
-                              className={`min-w-[4.5rem] rounded-lg border px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+                              className={`min-h-[2.75rem] min-w-[4.5rem] rounded-lg border px-3 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                                 selectedSize === size.size
                                   ? 'border-primary-200 bg-primary-50 text-primary-800'
                                   : 'border-line bg-surface text-ink-muted hover:bg-canvas hover:text-ink'
@@ -465,6 +482,19 @@ export function ProductDiscoveryPage() {
                 title="Location on floor plan"
                 description={`${selectedProduct.location.storeName} · ${selectedProduct.location.floorName}`}
                 icon={<Icon name="layers" className="h-4 w-4" />}
+                action={
+                  <Link
+                    to={floorLocationHref(
+                      selectedProduct.location.storeId,
+                      selectedProduct.location.floorId,
+                      selectedProduct.location.departmentId,
+                      selectedProduct.location.zoneId,
+                    )}
+                    className={buttonClasses({ variant: 'secondary', size: 'sm' })}
+                  >
+                    Open floor plan
+                  </Link>
+                }
               />
               <div className="px-2 py-4 sm:px-4 sm:py-5">
                 <FloorPlan
@@ -479,6 +509,31 @@ export function ProductDiscoveryPage() {
           ) : null}
         </aside>
       </div>
+
+      {selectedProduct?.variants?.length ? (
+        <div
+          role="region"
+          aria-label="Selected variant summary"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-4 py-3 shadow-popover backdrop-blur xl:hidden"
+        >
+          <div className="mx-auto flex max-w-content items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2">
+              <span
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 rounded-full border border-line"
+                style={{ backgroundColor: selectedVariant?.colorHex }}
+              />
+              <p className="truncate text-xs text-ink">
+                <span className="font-semibold">{selectedVariant?.color ?? 'Colour'}</span> ·{' '}
+                {selectedSize ?? 'Size'} · {selectedSizeStock} in stock
+              </p>
+            </div>
+            <Button variant="secondary" size="sm" onClick={clearSelection} className="shrink-0">
+              Change product
+            </Button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

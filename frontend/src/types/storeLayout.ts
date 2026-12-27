@@ -19,6 +19,7 @@ export type DepartmentType =
   | 'ethnicwear'
   | 'accessories'
   | 'menswear'
+  | 'kidswear'
   | 'denim'
   | 'footwear'
   | 'stockroom'

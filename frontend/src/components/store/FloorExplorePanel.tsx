@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import type { Department, Floor, FloorZone, StockHealth } from '@/types';
 import { departmentTypeMeta, zoneTypeLabels } from '@/data/storeLayoutMeta';
 import { Badge } from '@/components/ui/Badge';
@@ -13,6 +14,7 @@ import {
   getZoneStatus,
 } from '@/utils/floorPlan';
 import { formatCurrency, formatNumber } from '@/utils/format';
+import { productDiscoveryHref } from '@/utils/storeRoutes';
 import { healthMeta } from '@/utils/inventory';
 import { healthColors } from '@/styles/tokens';
 
@@ -293,27 +295,34 @@ function ZoneContent({
           aria-label={`Products in ${zone.name}`}
         >
           {zone.products.map((product) => (
-            <li key={product.sku} className="flex items-start gap-3 px-3 py-2.5">
-              <span
-                className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: healthColors[product.status] }}
-                aria-hidden="true"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="break-words text-sm font-medium text-ink">{product.name}</p>
-                <p className="mt-0.5 text-xs text-ink-muted">
-                  {product.sku} · {formatNumber(product.stock)} units in stock
-                </p>
-              </div>
-              <Badge tone={healthMeta[product.status].tone} className="shrink-0">
-                {healthMeta[product.status].label}
-              </Badge>
+            <li key={product.sku}>
+              <Link
+                to={productDiscoveryHref(product.sku)}
+                className="flex items-start gap-3 px-3 py-2.5 transition-colors hover:bg-canvas focus-visible:bg-canvas"
+              >
+                <span
+                  className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: healthColors[product.status] }}
+                  aria-hidden="true"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="block break-words text-sm font-medium text-ink">
+                    {product.name}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-ink-muted">
+                    {product.sku} · {formatNumber(product.stock)} units in stock
+                  </span>
+                </span>
+                <Badge tone={healthMeta[product.status].tone} className="shrink-0">
+                  {healthMeta[product.status].label}
+                </Badge>
+              </Link>
             </li>
           ))}
         </ul>
         <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-          Showing a sample of products assigned to this location. Full product details come
-          in a later phase.
+          Showing a sample of products assigned to this location. Select a product to open its
+          product details and batch information.
         </p>
       </div>
 
@@ -405,19 +414,21 @@ function InspectionContent({
                   </div>
                   <ul className="mt-2 space-y-1.5 border-t border-line pt-2">
                     {zone.products.map((product) => (
-                      <li
-                        key={product.sku}
-                        className="flex items-start justify-between gap-2 text-xs"
-                      >
-                        <span className="min-w-0">
-                          <span className="font-medium text-ink">{product.name}</span>
-                          <span className="block text-ink-muted">
-                            {product.sku} · {formatNumber(product.stock)} units
+                      <li key={product.sku}>
+                        <Link
+                          to={productDiscoveryHref(product.sku)}
+                          className="flex items-start justify-between gap-2 rounded px-1 py-0.5 text-xs transition-colors hover:bg-canvas focus-visible:bg-canvas"
+                        >
+                          <span className="min-w-0">
+                            <span className="font-medium text-ink">{product.name}</span>
+                            <span className="block text-ink-muted">
+                              {product.sku} · {formatNumber(product.stock)} units
+                            </span>
                           </span>
-                        </span>
-                        <span className="shrink-0 text-ink-muted">
-                          {healthMeta[product.status].label}
-                        </span>
+                          <span className="shrink-0 text-ink-muted">
+                            {healthMeta[product.status].label}
+                          </span>
+                        </Link>
                       </li>
                     ))}
                   </ul>

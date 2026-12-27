@@ -164,6 +164,40 @@ describe('Store Builder — layout editor and preview', () => {
     expect(listSavedStoreConfigurations()[0].name).toBe('Green Valley Supermarket');
   });
 
+  it('connects Store Overview to the builder flow through to save', async () => {
+    const user = userEvent.setup();
+    renderApp('/store');
+    await screen.findByRole('heading', { level: 1, name: 'My Store' });
+
+    await user.click(screen.getByRole('link', { name: 'Configure Store' }));
+    await screen.findByRole('heading', { level: 1, name: 'Store Builder' });
+    await user.type(screen.getByLabelText(/Store name/), 'Corner Stop');
+    await user.type(screen.getByLabelText(/Address/), '8 Market Street');
+    await user.click(screen.getByRole('button', { name: /Next: Floors/ }));
+
+    await user.type(screen.getByLabelText('Floor name'), 'Main Floor');
+    await user.click(screen.getByRole('button', { name: 'Add floor' }));
+    await user.click(screen.getByRole('button', { name: /Next: Departments/ }));
+
+    await user.type(screen.getByLabelText('Department name'), 'Household');
+    await user.click(screen.getByRole('button', { name: 'Add department' }));
+    await user.click(screen.getByRole('button', { name: /Next: Physical layout/ }));
+
+    await user.click(screen.getByRole('button', { name: 'Add shelf' }));
+    expect(screen.getByRole('button', { name: /^Shelf 1, shelf/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await user.click(screen.getByRole('button', { name: 'Preview store' }));
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Store preview' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Save configuration' }));
+    expect(screen.getByText('Saved locally')).toBeInTheDocument();
+    expect(listSavedStoreConfigurations()[0].floors).toHaveLength(1);
+    expect(listSavedStoreConfigurations()[0].departments[0].name).toBe('Household');
+    expect(listSavedStoreConfigurations()[0].layoutElements[0].name).toBe('Shelf 1');
+  });
+
   it('configures product locations and clothing variant locations', async () => {
     const user = userEvent.setup();
     await renderBuilder();
