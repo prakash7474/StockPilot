@@ -13,10 +13,8 @@ describe('Navigation', () => {
     await user.click(inventoryLink);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Inventory' }),
+      await screen.findByRole('heading', { level: 1, name: 'Product Discovery' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Planned · Sprint 2')).toBeInTheDocument();
-    expect(screen.getByText(/Sprint 1 placeholder page/)).toBeInTheDocument();
     expect(
       within(screen.getByRole('complementary', { name: 'Sidebar' })).getByRole('link', {
         name: 'Inventory',
@@ -44,12 +42,9 @@ describe('Navigation', () => {
     await user.click(screen.getByRole('button', { name: /Amul Gold Full Cream Milk/ }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Inventory' }),
+      await screen.findByRole('heading', { level: 1, name: 'Product Discovery' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Search received/)).toHaveTextContent('Amul Gold Full Cream Milk 500ml');
-    expect(
-      screen.getByText(/will be shown here when Inventory is built in Sprint 2/),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Amul Gold Full Cream Milk 500ml')).toBeInTheDocument();
   });
 
   it('collapses and expands the desktop sidebar while keeping links accessible', async () => {

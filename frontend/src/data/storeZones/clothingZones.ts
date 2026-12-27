@@ -46,6 +46,7 @@ export const clothingZones: Record<string, ZoneDef[]> = {
     z('aa-mens-r1', 'aa-menswear', 'Rack M1 · Shirts', 'M1', 'rack', [
       p('CLO-5001', "Men's Linen Shirt - Sky Blue", 34, 'at-risk'),
       p('CLO-5504', "Men's Formal Shirt - White", 46, 'healthy'),
+      p('CLO-5000', 'Classic Cotton T-shirt', 120, 'healthy'),
     ]),
     z('aa-mens-r2', 'aa-menswear', 'Rack M2 · Trousers & Suits', 'M2', 'rack', [
       p('CLO-5510', "Men's Chinos - Navy", 30, 'healthy'),
