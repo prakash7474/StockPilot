@@ -56,6 +56,10 @@ cp .env.example .env
 npm run dev
 ```
 
+## Design Reference
+
+Figma design file: [StockPilot UI (Untitled)](https://www.figma.com/design/d6V6cFd97pNvaqx9s2zK5F/Untitled?node-id=0-1&m=dev)
+
 ## Available Scripts
 
 ### Frontend
@@ -138,9 +142,9 @@ Root `.env.example` file contains all configuration variables.
 
 ```bash
 cd frontend
-npm test              # Run all Vitest tests
-npm test -- --run     # Run tests once (ci mode)
-npm test -- --reporter=verbose  # Verbose output
+npm test              # Run all Vitest tests once
+npm run test:watch    # Run Vitest in watch mode
+npx vitest run --reporter=verbose  # Verbose output
 ```
 
 ### Backend Testing

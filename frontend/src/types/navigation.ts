@@ -1,0 +1,12 @@
+import type { IconName } from './ui';
+
+export interface NavItem {
+  label: string;
+  to: string;
+  icon: IconName;
+  description: string;
+  /** Sprint in which the real page will be delivered. Omitted for Overview. */
+  sprint?: number;
+  /** True for the dashboard index route so it is only active on exact match. */
+  end?: boolean;
+}
