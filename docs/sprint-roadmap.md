@@ -11,13 +11,17 @@
 - Testing foundation
 - Acceptance: All foundation pieces in place, CI passing
 
-## Sprint 1: UI Foundation and Dashboard (complete)
+## Sprint 1: UI Foundation & Store Visualization (complete)
 - Application shell with sidebar, top bar and responsive mobile drawer
 - Design tokens and reusable UI primitives
 - Interactive overview dashboard with demo data
-- Placeholder routes for future sprint pages
+- Phase 1: Store Overview with 2.5D isometric multi-floor model and URL state
+- Phase 2: Floor Exploration with 2D floor plan and zone inspection
+- Phase 3: Product Discovery with search, location hierarchy, clothing variants and grocery batches
+- Phase 4: Store Builder with validation, preview and local browser persistence
+- Phase 5: Franchise overview with branch switching and branch-specific data
 - Frontend testing, linting, type checking and production build
-- Acceptance: Dashboard accessible, responsive and tested; see docs/sprint-reports/sprint-1.md
+- Acceptance: all five phases implemented and verified (11 test files, 87 tests). Demo-data frontend only; backend, authentication and product CRUD remain in Sprint 2. See docs/sprint-reports/sprint-1.md
 
 ## Sprint 2: Authentication and Product Management
 - JWT authentication (Sprint 2 goal)

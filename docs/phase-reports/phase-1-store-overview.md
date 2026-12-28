@@ -2,7 +2,9 @@
 
 **Status:** Complete
 **Scope:** Store Overview page with a 2.5D isometric multi-floor store model, floor selection, floor overview state and demonstration store configurations.
-**Out of scope (Phase 2+):** Floor exploration (aisles, shelves, product locations), real store configuration, backend data, authentication. The existing placeholder modules (Inventory, Billing, Expiry & Risk, Discounts, Analytics, Suppliers, Settings) are unchanged.
+**Delivered by later phases:** Floor Exploration (Phase 2, `/store/floors/:floorId`), Product Discovery (Phase 3, `/inventory`), Store Builder (Phase 4, `/store-builder`) and Franchise overview (Phase 5, `/franchise`). Backend data and authentication remain out of scope. Other future-sprint sidebar modules stay clearly labelled placeholders.
+
+*Snapshot note: this report describes Phase 1 at completion. Final Sprint 1 verification is in `docs/sprint-reports/sprint-1.md` section 14.*
 
 All store layouts and inventory figures are demonstration data from local fixtures. The frontend does not call a backend.
 
@@ -56,9 +58,9 @@ No new dependency or state library was added. The UI uses the existing React, Ty
 | Screen / state | Route | Description |
 |---|---|---|
 | Store Overview | `/store` | "My Store" heading, store name and location, store selector, Configure Store action, five summary metrics, isometric store model and "Store at a glance" detail panel. |
-| Store type demonstration / selector | `/store` (Store select) | Native, labelled selector with three demonstration configurations: Supermarket (3 floors, 13 departments), Clothing store (2 floors, 8 departments), Electronics store (4 floors, 14 departments). Switching resets the selected floor. |
+| Store type demonstration / selector | `/store` (Store select) | Native, labelled selector with three demonstration configurations: Supermarket (3 floors, 13 departments), Clothing store (2 floors, 9 departments including Children's Wear from Phase 5), Electronics store (4 floors, 14 departments). Switching resets the selected floor. |
 | Selected Floor Overview | `/store?store=…&floor=…` | Highlights and lifts the chosen floor, dims the others and swaps the detail panel to floor name, purpose, floor number, product count, stock health, department list with health badges, Explore Floor and Back to store overview. |
-| Phase 2 placeholder | `/store/floors/:floorId` | Target of Explore Floor. Clearly labelled "Planned · Phase 2" with the floor's departments and links back to the floor overview. |
+| Floor exploration | `/store/floors/:floorId` | Target of Explore Floor. Opens the top-down floor plan and location inspection from Phase 2 (see `phase-2-floor-exploration.md`). |
 
 Search, notifications and the user profile remain in the existing global Topbar. The Topbar store chip follows the store selected on `/store`. Other sidebar routes are still clearly labelled Sprint 2–6 placeholders.
 
@@ -82,7 +84,7 @@ State lives in the URL query string (`store`, `floor`), so floors are deep-linka
 | `frontend/src/components/store/StoreIsometric.tsx` | SVG 2.5D model with one real HTML button per floor. |
 | `frontend/src/components/store/FloorDetailPanel.tsx` | Overview content ("Store at a glance" + floor directory) and selected floor content. |
 | `frontend/src/pages/Store/StoreOverviewPage.tsx` | Page composition and URL state handling. |
-| `frontend/src/pages/Store/FloorExplorePlaceholderPage.tsx` | Phase 2 placeholder for Explore Floor. |
+| `frontend/src/pages/Store/FloorExplorePlaceholderPage.tsx` | Phase 2 placeholder for Explore Floor. Removed in Phase 2 and replaced by `FloorExplorePage.tsx`. |
 | `frontend/src/test/storeOverview.test.tsx` | 16 tests: configurations, floor counts, selection, details, keyboard, deep link, navigation, utilities, geometry. |
 
 ### Modified
@@ -114,7 +116,7 @@ Business data (`StoreLayout` fixtures) is separate from presentation. The visual
 - **Status colours with shape/text backups.** Department boxes are coloured and shaded by health (top/left/right faces). The legend, floor product counts with status dot, department badges and list text repeat the status.
 - **Premium architectural styling.** Warm canvas, white cards, 1px lines, subtle blueprint grid behind the model, dashed vertical guide lines linking stacked floors, slab thickness and soft floor shadows. Emerald is reserved for brand, selection and primary actions.
 - **Responsive behaviour.** The detail panel stacks under the model until `xl` (1280px), where it becomes a two-column layout with a sticky panel. The summary strip goes 2 → 3 → 5 columns. On narrow screens the model keeps a minimum width inside its own horizontal scroller with a visible hint; the page itself does not scroll horizontally.
-- **Future work stays labelled.** Configure Store opens the existing Settings placeholder. Explore Floor opens a Phase 2 placeholder that keeps the floor context in its back link.
+- **Future work stays labelled.** Configure Store opens the Store Builder (Phase 4, `/store-builder`). Explore Floor opens the Floor Exploration page (Phase 2, `/store/floors/:floorId`), which keeps the floor context in its back link. Remaining future-sprint sidebar modules stay labelled placeholders.
 
 ## 5. Checks executed
 
@@ -162,7 +164,7 @@ Observed and deliberately kept: on mobile the floor labels at the right of the m
 
 - All figures are demo fixtures; no backend, no persistence.
 - Floor selection and store selection live in the URL, but there is no service worker or server fallback for deep links in production hosting; the SPA server must rewrite unknown paths to `index.html`.
-- Explore Floor is a Phase 2 placeholder, by design.
+- Explore Floor now opens the Floor Exploration page delivered in Phase 2.
 - The 2.5D model shows departments only; aisles, shelves and product pins are not in Phase 1.
 - No dark theme (the existing app has none).
 - The model uses a fixed 2:1 isometric projection and a minimum on-screen width on phones; an extremely large floor grid would make the internal scroller longer rather than shrinking text further.

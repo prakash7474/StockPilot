@@ -29,6 +29,20 @@ Retail businesses need comprehensive inventory management, loss prevention, and 
 
 See `docs/sprint-reports/sprint-1.md` for the Sprint 1 report and screenshots.
 
+## Sprint 1 Routes
+
+| Route | Page |
+|---|---|
+| `/` | Overview dashboard (demo data) |
+| `/store` | Store Overview with 2.5D isometric floor model; query `store`, `floor` |
+| `/store/floors/:floorId` | Floor Exploration with 2D floor plan; query `store`, `dept`, `zone` |
+| `/inventory` (aliases `/products`, `/product-discovery`) | Product Discovery; query `product`, `search` |
+| `/store-builder` (aliases `/builder`, `/configure-store`) | Store Builder wizard; query `step`, `template` |
+| `/franchise` (aliases `/branches`, `/franchise/overview`) | Franchise overview; query `branch` |
+| Other sidebar items | Clearly labelled future-sprint placeholders |
+
+Sprint 1 uses local demo fixtures only. No backend, authentication or database persistence is connected. Store Builder configurations are saved only in the browser (`localStorage`, key `stockpilot.store-builder.v1`) and are not sent to a server.
+
 ## Technology Stack
 
 **Frontend**: React, TypeScript, Vite, Tailwind CSS, Recharts, Vitest, Testing Library, ESLint
@@ -61,7 +75,7 @@ npm test
 npm run build
 ```
 
-The Sprint 1 dashboard runs fully on local demo data. No backend is required.
+The Sprint 1 frontend runs fully on local demo data. No backend is required.
 
 ## Design
 
@@ -77,3 +91,4 @@ See docs/ directory for detailed documentation including:
 - Development guide
 - Sprint roadmap
 - Sprint reports (starting with `docs/sprint-reports/sprint-1.md`)
+- Phase reports (`docs/phase-reports/phase-1-store-overview.md` to `phase-5-franchise-experience.md`)

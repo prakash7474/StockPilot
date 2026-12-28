@@ -6,6 +6,8 @@
 
 All dashboard figures and lists are demonstration data from local fixtures. The frontend does not call a backend in Sprint 1.
 
+**Final status:** The report was updated after the Phase 1–5 store visualization work. Sections 13 and 14 describe the final implementation and verification; earlier sections record the initial dashboard increment.
+
 ## Screenshots
 
 Captured from the running Vite dev server with headless Chrome device emulation.
@@ -246,5 +248,44 @@ Recommended next steps:
 - Connected floor-exploration product rows to Product Discovery details and added an "Open floor plan" return link.
 - Added mobile patterns for product discovery (detail-first layout, back action, sticky variant summary), floor selection (quick-floor strip), and clothing variants (larger swatches and size targets).
 - Verified the journeys `Store Overview → Floor Selection → Floor Plan → Department → Aisle/Rack → Product → Product Details` and `Store Overview → Configure Store → Add Floors → Add Departments → Arrange Layout → Preview → Save`.
-- Final checks in `frontend/`: `npm run type-check` pass, `npm run lint` pass, `npm test` pass (10 files, 75 tests), `npm run build` pass. Production-build screenshots were reviewed at 1440, 768 and 390 pixels with no page-level horizontal overflow. The existing Recharts chunk-size warning remains.
+- Phase 5 completion checks in `frontend/`: `npm run type-check` pass, `npm run lint` pass, `npm test` pass (10 files, 75 tests), `npm run build` pass. Production-build screenshots were reviewed at 1440, 768 and 390 pixels with no page-level horizontal overflow. The existing Recharts chunk-size warning remains. Final audit results are in section 14.
 - Full details: `docs/phase-reports/phase-5-franchise-experience.md` and `docs/screenshots/phase-5/`.
+
+
+## 14. Final Sprint 1 audit and verification
+
+**Status:** Complete. UI foundation and all five store visualization phases are implemented on `main`.
+
+### Independent checks (final run)
+
+All commands ran in `frontend/` on Node 24.16.0 and npm 11.13.0.
+
+| Check | Command | Result |
+|---|---|---|
+| TypeScript | `npm run type-check` | Pass, 0 errors |
+| ESLint | `npm run lint` | Pass, 0 errors or warnings |
+| Vitest | `npm test` | Pass — 11 files, 87 tests |
+| Production build | `npm run build` | Pass — `index.html` 0.86 kB, CSS 29.62 kB, JS 775.64 kB (gzip 215.92 kB). One Vite chunk-size warning for the Recharts bundle. |
+
+### Browser verification (production build, headless Chrome over CDP)
+
+- 13 routes at 3 viewports (390, 768, 1440) = 39 checks: no page-level horizontal overflow, no console errors or failed resources, no links without `href` and no unlabelled icon buttons.
+- Journey A (Store Overview → floor → Explore Floor → department → aisle → product → Product Discovery details): pass. URL updated at every step.
+- Journey B (Store Overview → Configure Store → template → Floors → Departments → Physical layout → Product mapping → Preview → Save): pass. `localStorage` key written and "Saved locally" shown.
+- Journey C (Franchise overview → open branch → Store Overview → floor → Explore Floor → Inventory / Product Discovery): pass.
+- Journey D (direct deep link → history Back → history Forward): pass. Department, zone and product state restored.
+
+### Changes made in this audit
+
+- Added `frontend/src/test/navigationState.test.tsx` (12 tests): URL synchronization for floor selection and floor-plan selection, Back/Forward restoration across Store Overview, Floor Exploration and Franchise, direct URL loading for every major route, and sidebar navigation between all major pages.
+- Added an inline SVG favicon in `frontend/index.html` to remove the `/favicon.ico` 404 console error.
+- Updated README, Sprint 1 report and Phase 1–5 reports to match the final implementation and test results.
+
+### Known limitations
+
+- All data is local demo data. There is no backend, authentication, database or server persistence.
+- Store Builder saves exist only in this browser (`localStorage`). They do not overwrite the Phase 1–3 demo fixtures and are not shared across devices.
+- Production hosting must rewrite unknown paths to `index.html` for deep links.
+- CI is not active: `.github/workflows` is a zero-byte file, not a workflow directory.
+- Vite warns that the JS chunk is over 500 kB because Recharts is in the main bundle.
+- No dark theme. The 2.5D model shows departments; floor-level aisles and racks are in the 2D floor plan.

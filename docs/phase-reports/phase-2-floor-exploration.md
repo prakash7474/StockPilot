@@ -2,7 +2,9 @@
 
 **Status:** Complete
 **Scope:** Top-down floor exploration experience connected to the Phase 1 Store Overview: floor navigation, 2D floor plans, aisle/rack/shelf/counter/storage locations, department and location selection, stock-status visuals and legend, breadcrumb navigation and responsive behaviour.
-**Out of scope (Phase 3+):** Full product details, layout builder, backend data, authentication. The existing placeholder modules (Inventory, Billing, Expiry & Risk, Discounts, Analytics, Suppliers, Settings) are unchanged. The Phase 1 isometric overview page is unchanged.
+**Delivered by later phases:** Product Discovery (Phase 3, `/inventory`), Store Builder (Phase 4, `/store-builder`) and Franchise overview (Phase 5, `/franchise`). Backend data and authentication remain out of scope. The Phase 1 isometric overview page is unchanged.
+
+*Snapshot note: this report describes Phase 2 at completion. Final Sprint 1 verification is in `docs/sprint-reports/sprint-1.md` section 14.*
 
 All store layouts, departments, locations and inventory figures are demonstration data from local fixtures. The frontend does not call a backend.
 
@@ -60,7 +62,7 @@ State lives in the URL query string (`store`, `dept`, `zone`) plus the floor id 
 | `frontend/src/data/storeLayoutMeta.ts` (extended) | `zoneTypeLabels`. |
 | `frontend/src/styles/tokens.ts` (extended) | `planColors`, `planHealthColors`. |
 | `frontend/src/utils/floorPlan.ts` | Pure helpers: zone status (worst of sampled products), department/zone ordering, zone location text, plan rectangle geometry. |
-| `frontend/src/utils/storeRoutes.ts` | `floorExploreHref`, `storeOverviewHref`, `findStoreByFloorId`, `resolveFloorContext`. |
+| `frontend/src/utils/storeRoutes.ts` | `floorExploreHref`, `storeOverviewHref`, `findStoreByFloorId`, `findStoreAndFloor` (later extended in Phase 3 and 5 with product and floor-location links). |
 | `frontend/src/data/storeZones/*` | Zone definitions for all 9 floors across 3 stores (about 77 zones, 154 sampled products). |
 | `frontend/src/data/storeLayoutFixtures.ts` (extended) | `attachZones` merges zones into `DEMO_STORES`. |
 | `frontend/src/components/store/StockHealthLegend.tsx` | Reusable stock-status legend (also used by Phase 1 `StoreVisualization`). |
@@ -129,5 +131,5 @@ Interactive state was also verified in the browser: selecting Produce & Greens s
 - All figures are demo fixtures; no backend, no persistence.
 - Floor selection and store selection live in the URL, but there is no service worker or server fallback for deep links in production hosting; the SPA server must rewrite unknown paths to `index.html`.
 - The floor plan uses a fixed minimum width on small screens; an extremely large floor grid would make the internal scroller longer rather than shrinking text further.
-- Sampled products are a small subset; full product details and editing arrive in a later phase.
+- Sampled products are a small subset and link to Product Discovery details (Phase 3). Product editing is not implemented.
 - No dark theme (the existing app has none).

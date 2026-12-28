@@ -6,6 +6,8 @@
 
 All branch summaries, alerts, store configurations and product locations are local demonstration data. No server call is made and no data is sent to a backend.
 
+*Snapshot note: this report describes Phase 5 at completion. Final Sprint 1 verification is in `docs/sprint-reports/sprint-1.md` section 14.*
+
 ## Screenshots
 
 Captured from the production build (`npm run build` + `npm run preview`) with headless Chrome device emulation.
@@ -150,7 +152,7 @@ All commands ran in `frontend/`.
 |---|---|---|
 | TypeScript | `npm run type-check` | Pass, 0 errors |
 | ESLint | `npm run lint` | Pass, 0 errors/warnings |
-| Vitest | `npm test` | Pass — 10 files, 75 tests |
+| Vitest | `npm test` | Pass — 10 files, 75 tests at Phase 5 completion; 11 files, 87 tests after the final audit |
 | Production build | `npm run build` | Pass (existing Recharts chunk-size warning) |
 | Live run + visual review | `npm run preview` + headless Chrome capture | Pass — desktop, tablet and mobile screenshots reviewed |
 

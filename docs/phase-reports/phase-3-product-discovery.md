@@ -2,9 +2,11 @@
 
 **Status:** Complete
 **Scope:** Product discovery interface: search by name, SKU, barcode and category; product image, name, SKU, category, quantity, inventory status and physical location; exact location hierarchy; product detail panel; clothing variant selection with visual swatches; grocery batch and expiry information; responsive accessible layout.
-**Out of scope (later phases):** Store configuration builder, backend integration, authentication, full product CRUD, billing, risk and analytics.
+**Delivered by later phases:** Store Builder (Phase 4, `/store-builder`) and Franchise overview (Phase 5, `/franchise`). Backend integration, authentication, full product CRUD, billing, risk and analytics remain out of scope.
 
 All product, store, floor, location and inventory figures are demonstration data from local fixtures. The frontend does not call a backend.
+
+*Snapshot note: this report describes Phase 3 at completion. Final Sprint 1 verification is in `docs/sprint-reports/sprint-1.md` section 14.*
 
 ## Screenshots
 
@@ -84,4 +86,4 @@ All commands ran in `frontend/`.
 - All data is demo data; no backend or persistence.
 - Product images are generated SVG placeholders, not photographs.
 - The floor plan uses a fixed minimum width on small screens.
-- No store configuration builder or product CRUD is included.
+- The Store Builder is delivered in Phase 4. Product CRUD is not implemented in Sprint 1.

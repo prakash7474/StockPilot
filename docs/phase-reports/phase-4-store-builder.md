@@ -6,6 +6,8 @@
 
 All store configurations and saved data stay in the browser. No server call is made and no configuration is sent to a backend.
 
+*Snapshot note: this report describes Phase 4 at completion. Final Sprint 1 verification is in `docs/sprint-reports/sprint-1.md` section 14.*
+
 ## Screenshots
 
 Captured from the production build (`npm run build` + `npm run preview`) with headless Chrome.
@@ -68,7 +70,7 @@ The installed **UI UX Pro Max** skill was applied before coding:
 | `frontend/src/components/store-builder/LayoutCanvas.tsx` | Lightweight 2D canvas with CSS-positioned HTML buttons for edit mode and read-only elements for preview. |
 | `frontend/src/components/store-builder/StoreBuilderPreview.tsx` | Read-only preview with store identity, floor tabs, layout canvas, departments, elements and mapped products. |
 | `frontend/src/pages/StoreBuilder/StoreBuilderPage.tsx` | Wizard state, validation, all six steps, editing and save actions. |
-| `frontend/src/test/storeBuilder.test.tsx` | Seven tests for validation, floors, departments, templates, layout editing, preview/save and product/variant mapping. |
+| `frontend/src/test/storeBuilder.test.tsx` | Eight tests for validation, floors, departments, templates, layout editing, preview/save, the Store Overview to save journey, and product/variant mapping. |
 
 ### Modified
 
@@ -97,7 +99,7 @@ All commands ran in `frontend/`.
 |---|---|---|
 | TypeScript | `npm run type-check` | Pass, 0 errors |
 | ESLint | `npm run lint` | Pass, 0 errors/warnings |
-| Vitest | `npm test` | Pass — 9 files, 70 tests |
+| Vitest | `npm test` | Pass — 10 files, 75 tests at Phase 5 completion; 11 files, 87 tests after the final audit |
 | Production build | `npm run build` | Pass |
 | Live run + visual review | `npm run preview` + headless Chrome capture | Pass — 4 screenshots reviewed |
 
